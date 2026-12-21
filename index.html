@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+    <title>模板</title>
+    <style>
+        * { box-sizing: border-box; }
+        
+        body {
+            font-family: "SimSun", "Songti SC", serif;
+            background-color: #e0e5ec;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        /* 容器 - 真实尺寸 85.6mm x 54mm */
+        .id-card {
+            width: 85.6mm;
+            height: 54.0mm;
+            background-color: #f4f6f9;
+            border-radius: 3mm;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2), inset 0 0 2px rgba(255,255,255,0.8);
+            position: relative;
+            overflow: hidden;
+            padding: 4mm 5mm;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #b0b5bd;
+            /* 高清防伪底纹组合 */
+            background-image: 
+                /* 1. 模拟全息彩虹反光 (细微) */
+                radial-gradient(circle at 50% 50%, rgba(255,0,0,0.03) 0%, rgba(0,255,0,0.03) 25%, rgba(0,0,255,0.03) 50%, rgba(255,255,0,0.03) 75%, rgba(255,0,255,0.03) 100%),
+                /* 2. 模拟扭索纹 (波浪线) */
+                repeating-radial-gradient(circle at 0 0, transparent 0, #e8eaf0 2px, transparent 3px, #e8eaf0 4px),
+                /* 3. 模拟底纹网格 */
+                linear-gradient(45deg, #f0f2f5 25%, transparent 25%, transparent 75%, #f0f2f5 75%, #f0f2f5),
+                linear-gradient(45deg, #f0f2f5 25%, transparent 25%, transparent 75%, #f0f2f5 75%, #f0f2f5);
+            background-size: 100% 100%, 10px 10px, 20px 20px, 20px 20px;
+            background-position: 0 0, 0 0, 0 0, 10px 10px;
+        }
+
+        /* 额外的防伪水印文字层 */
+        .id-card::before {
+            content: "CHINA CHINA CHINA";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-30deg);
+            font-size: 20mm;
+            font-weight: bold;
+            color: rgba(0, 82, 217, 0.03); /* 极淡的蓝色水印 */
+            white-space: nowrap;
+            pointer-events: none;
+            z-index: 1;
+            letter-spacing: 5mm;
+        }
+
+        /* 芯片样式 */
+        .chip {
+            position: absolute;
+            top: 18mm;
+            left: 6mm;
+            width: 10mm;
+            height: 13mm;
+            background: linear-gradient(135deg, #d4af37 0%, #f9e79f 50%, #b8860b 100%);
+            border-radius: 1mm;
+            box-shadow: inset 0 0 2px rgba(0,0,0,0.3), 0 1px 2px rgba(0,0,0,0.2);
+            z-index: 5;
+            overflow: hidden;
+            display: none; /* 默认隐藏，因为二代证芯片在背面，但如果你需要可以改为 block */
+        }
+        
+        /* 芯片内部纹理 */
+        .chip::after {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: 
+                linear-gradient(90deg, transparent 45%, rgba(0,0,0,0.2) 45%, rgba(0,0,0,0.2) 55%, transparent 55%),
+                linear-gradient(0deg, transparent 45%, rgba(0,0,0,0.2) 45%, rgba(0,0,0,0.2) 55%, transparent 55%);
+            background-size: 4px 4px;
+        }
+
+        .header {
+            text-align: center;
+            font-size: 4.5mm;
+            font-weight: bold;
+            color: #b22222;
+            letter-spacing: 1mm;
+            margin-bottom: 3mm;
+            z-index: 2;
+            text-shadow: 0 1px 1px rgba(255,255,255,0.8);
+        }
+
+        .content {
+            display: flex;
+            flex: 1;
+            z-index: 2;
+        }
+
+        .info-col {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding-right: 4mm;
+            font-size: 3.2mm;
+            color: #000;
+        }
+
+        .row {
+            display: flex;
+            align-items: center;
+            line-height: 1.2;
+        }
+
+        .label {
+            width: 12mm;
+            font-size: 3mm;
+            color: #333;
+            flex-shrink: 0;
+        }
+
+        .value {
+            flex: 1;
+            font-weight: 600;
+            outline: none;
+            border-bottom: 0.2mm dashed transparent;
+            min-height: 4mm;
+            white-space: pre-wrap;
+            word-break: break-word;
+            overflow-wrap: anywhere;
+        }
+
+        [contenteditable="true"]:focus {
+            border-bottom: 0.2mm dashed #0052d9;
+            background-color: rgba(255, 255, 255, 0.6);
+        }
+
+        .address-value {
+            line-height: 1.3;
+            height: 12mm;
+            overflow: hidden;
+        }
+
+        .photo-col {
+            width: 26mm;
+            height: 32mm;
+            flex-shrink: 0;
+            border: 0.5mm solid #999;
+            background-color: #eee;
+            overflow: hidden;
+            position: relative;
+            box-shadow: inset 0 0 5px rgba(0,0,0,0.2);
+        }
+
+        .photo-col img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .footer {
+            margin-top: 2mm;
+            font-size: 3.8mm;
+            font-weight: bold;
+            letter-spacing: 0.5mm;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+        }
+        
+        .footer .label {
+            width: auto;
+            margin-right: 2mm;
+            font-size: 3.2mm;
+            font-weight: normal;
+        }
+
+        @media print {
+            body { background: none; padding: 0; }
+            .id-card { box-shadow: none; border: 1px solid #000; }
+            .no-print { display: none; }
+            /* 打印时强制背景色 */
+            .id-card { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        }
+        
+
+        /* iPhone / narrow-screen layout: scale all card details with card width */
+        @media screen and (max-width: 430px) {
+            html {
+                -webkit-text-size-adjust: 100%;
+                text-size-adjust: 100%;
+            }
+
+            body {
+                min-height: 100vh;
+                min-height: 100svh;
+                justify-content: flex-start;
+                padding: max(12px, env(safe-area-inset-top))
+                         max(12px, env(safe-area-inset-right))
+                         max(12px, env(safe-area-inset-bottom))
+                         max(12px, env(safe-area-inset-left));
+            }
+
+            .id-card {
+                width: 100%;
+                max-width: 85.6mm;
+                height: auto;
+                aspect-ratio: 85.6 / 54;
+                padding: 4.67cqw;
+                border-radius: 3.5cqw;
+                flex: 0 0 auto;
+                container-type: inline-size;
+            }
+
+            .id-card::before {
+                font-size: 23.36cqw;
+                letter-spacing: 5.84cqw;
+            }
+
+            .header {
+                font-size: 5.26cqw;
+                letter-spacing: 1.17cqw;
+                margin-bottom: 3.5cqw;
+            }
+
+            .content {
+                min-height: 0;
+                min-width: 0;
+            }
+
+            .info-col {
+                min-width: 0;
+                padding-right: 4.67cqw;
+                font-size: 3.74cqw;
+            }
+
+            .row {
+                min-width: 0;
+            }
+
+            .label {
+                width: 14cqw;
+                font-size: 3.5cqw;
+            }
+
+            .value {
+                min-width: 0;
+                min-height: 4.67cqw;
+                overflow-wrap: anywhere;
+            }
+
+            .address-value {
+                height: 14cqw;
+                line-height: 1.3;
+            }
+
+            .photo-col {
+                width: 30.37cqw;
+                height: auto;
+                aspect-ratio: 26 / 32;
+                flex: 0 0 30.37cqw;
+            }
+
+            .footer {
+                margin-top: 2.34cqw;
+                font-size: 4.44cqw;
+                letter-spacing: 0.58cqw;
+                min-width: 0;
+            }
+
+            .footer .label {
+                width: auto;
+                margin-right: 2.34cqw;
+                font-size: 3.74cqw;
+                white-space: nowrap;
+            }
+
+            .footer .value {
+                overflow-wrap: anywhere;
+            }
+        }
+
+        @media screen and (max-width: 350px) {
+            body {
+                padding-left: 8px;
+                padding-right: 8px;
+            }
+
+            .header {
+                letter-spacing: 0.7cqw;
+            }
+
+            .footer .label {
+                font-size: 3.4cqw;
+            }
+        }
+
+        @media (hover: none) and (pointer: coarse) {
+            [contenteditable="true"] {
+                -webkit-user-select: text;
+                user-select: text;
+                -webkit-touch-callout: default;
+            }
+        }
+
+        .controls {
+            margin-bottom: 20px;
+            background: #fff;
+            padding: 10px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        button {
+            padding: 8px 15px;
+            background: #0052d9;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="id-card">
+        <!-- 芯片 (可选) -->
+        <div class="chip"></div>
+
+        
+        <div class="content">
+            <div class="info-col">
+                <div class="row">
+                    <span class="label">姓名</span>
+                    <span class="value" contenteditable="true">樱木花道</span>
+                </div>
+                <div class="row">
+                    <span class="label">性别</span>
+                    <span class="value" contenteditable="true">男</span>
+                </div>
+                <div class="row">
+                    <span class="label">民族</span>
+                    <span class="value" contenteditable="true">汉</span>
+                </div>
+                <div class="row">
+                    <span class="label">出生</span>
+                    <span class="value" contenteditable="true">1995 年 8 月 20 日</span>
+                </div>
+                <div class="row" style="align-items: flex-start;">
+                    <span class="label">住址</span>
+                    <span class="value address-value" contenteditable="true">神奈川県立湘北高等学校</span>
+                </div>
+            </div>
+
+            <div class="photo-col">
+                <img src="https://inews.gtimg.com/om_bt/O5JWiSRNnQlMU538LCg06ObIOZxsicXny1BUPX98SPIv4AA/641" alt="动漫头像">
+            </div>
+        </div>
+
+        <div class="footer">
+            <span class="label">公民身份号码</span>
+            <span class="value" contenteditable="true">440305199508201234</span>
+        </div>
+    </div>
+
+</body>
+</html>
