@@ -33,59 +33,6 @@
             display: flex;
             flex-direction: column;
             border: 1px solid #b0b5bd;
-            /* 高清防伪底纹组合 */
-            background-image: 
-                /* 1. 模拟全息彩虹反光 (细微) */
-                radial-gradient(circle at 50% 50%, rgba(255,0,0,0.03) 0%, rgba(0,255,0,0.03) 25%, rgba(0,0,255,0.03) 50%, rgba(255,255,0,0.03) 75%, rgba(255,0,255,0.03) 100%),
-                /* 2. 模拟扭索纹 (波浪线) */
-                repeating-radial-gradient(circle at 0 0, transparent 0, #e8eaf0 2px, transparent 3px, #e8eaf0 4px),
-                /* 3. 模拟底纹网格 */
-                linear-gradient(45deg, #f0f2f5 25%, transparent 25%, transparent 75%, #f0f2f5 75%, #f0f2f5),
-                linear-gradient(45deg, #f0f2f5 25%, transparent 25%, transparent 75%, #f0f2f5 75%, #f0f2f5);
-            background-size: 100% 100%, 10px 10px, 20px 20px, 20px 20px;
-            background-position: 0 0, 0 0, 0 0, 10px 10px;
-        }
-
-        /* 额外的防伪水印文字层 */
-        .id-card::before {
-            content: "CHINA CHINA CHINA";
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%) rotate(-30deg);
-            font-size: 20mm;
-            font-weight: bold;
-            color: rgba(0, 82, 217, 0.03); /* 极淡的蓝色水印 */
-            white-space: nowrap;
-            pointer-events: none;
-            z-index: 1;
-            letter-spacing: 5mm;
-        }
-
-        /* 芯片样式 */
-        .chip {
-            position: absolute;
-            top: 18mm;
-            left: 6mm;
-            width: 10mm;
-            height: 13mm;
-            background: linear-gradient(135deg, #d4af37 0%, #f9e79f 50%, #b8860b 100%);
-            border-radius: 1mm;
-            box-shadow: inset 0 0 2px rgba(0,0,0,0.3), 0 1px 2px rgba(0,0,0,0.2);
-            z-index: 5;
-            overflow: hidden;
-            display: none; /* 默认隐藏，因为二代证芯片在背面，但如果你需要可以改为 block */
-        }
-        
-        /* 芯片内部纹理 */
-        .chip::after {
-            content: "";
-            position: absolute;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: 
-                linear-gradient(90deg, transparent 45%, rgba(0,0,0,0.2) 45%, rgba(0,0,0,0.2) 55%, transparent 55%),
-                linear-gradient(0deg, transparent 45%, rgba(0,0,0,0.2) 45%, rgba(0,0,0,0.2) 55%, transparent 55%);
-            background-size: 4px 4px;
         }
 
         .header {
@@ -437,7 +384,7 @@
             </div>
 
             <div class="photo-col">
-                <img src="https://inews.gtimg.com/om_bt/O5JWiSRNnQlMU538LCg06ObIOZxsicXny1BUPX98SPIv4AA/641" alt="动漫头像">
+                <img src="SK.png" alt="动漫头像">
             </div>
         </div>
 
