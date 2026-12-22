@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="color-scheme" content="light">
+    <link rel="icon" type="image/png" href="icon.png">
+    <link rel="apple-touch-icon" href="icon.png">
+
+    <title>FUNTED</title>
+    <style>
+        :root {
+            color-scheme: only light;
+            background: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            color-scheme: only light;
+        }
+        
+        body {
+            font-family: "SimSun", "Songti SC", serif;
+            background-color: #ffffff !important;
+            color: #111111;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        /* 容器 - 真实尺寸 85.6mm x 54mm */
+        .id-card {
+            width: 85.6mm;
+            height: 54.0mm;
+            background-color: #ffffff !important;
+            border-radius: 3mm;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2), inset 0 0 2px rgba(255,255,255,0.8);
+            position: relative;
+            overflow: hidden;
+            padding: 4mm 5mm;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #b0b5bd;
+        }
+
+
+        .header {
+            text-align: center;
+            font-size: 4.5mm;
+            font-weight: bold;
+            color: #b22222;
+            letter-spacing: 1mm;
+            margin-bottom: 3mm;
+            z-index: 2;
+            text-shadow: 0 1px 1px rgba(255,255,255,0.8);
+        }
+
+        .content {
+            display: flex;
+            flex: 1;
+            z-index: 2;
+        }
+
+        .info-col {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding-right: 4mm;
+            font-size: 3.2mm;
+            color: #000;
+        }
+
+        .row {
+            display: flex;
+            align-items: center;
+            line-height: 1.2;
+        }
+
+        .label {
+            width: 12mm;
+            font-size: 3mm;
+            color: #333;
+            flex-shrink: 0;
+        }
+
+        .value {
+            flex: 1;
+            font-weight: 600;
+            outline: none;
+            border-bottom: 0.2mm dashed transparent;
+            min-height: 4mm;
+            white-space: pre-wrap;
+            word-break: break-word;
+            overflow-wrap: anywhere;
+        }
+
+        .address-value {
+            line-height: 1.3;
+            height: 12mm;
+            overflow: hidden;
+        }
+
+        .photo-col {
+            width: 26mm;
+            height: 31.79mm;
+            aspect-ratio: 300 / 367;
+            flex-shrink: 0;
+            border: 0.5mm solid #999;
+            background-color: #eee;
+            overflow: hidden;
+            position: relative;
+            box-shadow: inset 0 0 5px rgba(0,0,0,0.2);
+        }
+
+        .photo-col img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .footer {
+            margin-top: 2mm;
+            font-size: 3.8mm;
+            font-weight: bold;
+            letter-spacing: 0.5mm;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+        }
+        
+        .footer .label {
+            width: auto;
+            margin-right: 2mm;
+            font-size: 3.2mm;
+            font-weight: normal;
+        }
+
+        @media print {
+            body { background: none; padding: 0; }
+            .id-card { box-shadow: none; border: 1px solid #000; }
+            .no-print { display: none; }
+            /* 打印时强制背景色 */
+            .id-card { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        }
+        
+
+        /* iPhone / narrow-screen layout: scale all card details with card width */
+        @media screen and (max-width: 430px) {
+            html {
+                -webkit-text-size-adjust: 100%;
+                text-size-adjust: 100%;
+            }
+
+            body {
+                min-height: 100vh;
+                min-height: 100svh;
+                justify-content: flex-start;
+                padding: max(12px, env(safe-area-inset-top))
+                         max(12px, env(safe-area-inset-right))
+                         max(12px, env(safe-area-inset-bottom))
+                         max(12px, env(safe-area-inset-left));
+            }
+
+            .id-card {
+                width: 100%;
+                max-width: 85.6mm;
+                height: auto;
+                aspect-ratio: 85.6 / 54;
+                padding: 4.67cqw;
+                border-radius: 3.5cqw;
+                flex: 0 0 auto;
+                container-type: inline-size;
+            }
+
+            .id-card::before {
+                font-size: 23.36cqw;
+                letter-spacing: 5.84cqw;
+            }
+
+            .header {
+                font-size: 5.26cqw;
+                letter-spacing: 1.17cqw;
+                margin-bottom: 3.5cqw;
+            }
+
+            .content {
+                min-height: 0;
+                min-width: 0;
+            }
+
+            .info-col {
+                min-width: 0;
+                padding-right: 4.67cqw;
+                font-size: 3.74cqw;
+            }
+
+            .row {
+                min-width: 0;
+            }
+
+            .label {
+                width: 14cqw;
+                font-size: 3.5cqw;
+            }
+
+            .value {
+                min-width: 0;
+                min-height: 4.67cqw;
+                overflow-wrap: anywhere;
+            }
+
+            .address-value {
+                height: 14cqw;
+                line-height: 1.3;
+            }
+
+            .photo-col {
+                width: 30.37cqw;
+                height: auto;
+                aspect-ratio: 300 / 367;
+                flex: 0 0 30.37cqw;
+            }
+
+            .footer {
+                margin-top: 2.34cqw;
+                font-size: 4.44cqw;
+                letter-spacing: 0.58cqw;
+                min-width: 0;
+            }
+
+            .footer .label {
+                width: auto;
+                margin-right: 2.34cqw;
+                font-size: 3.74cqw;
+                white-space: nowrap;
+            }
+
+            .footer .value {
+                overflow-wrap: anywhere;
+            }
+        }
+
+        @media screen and (max-width: 350px) {
+            body {
+                padding-left: 8px;
+                padding-right: 8px;
+            }
+
+            .header {
+                letter-spacing: 0.7cqw;
+            }
+
+            .footer .label {
+                font-size: 3.4cqw;
+            }
+        }
+        }
+
+        .controls {
+            margin-bottom: 20px;
+            background: #fff;
+            padding: 10px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        button {
+            padding: 8px 15px;
+            background: #0052d9;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .editor {
+            background-color: #ffffff !important;
+            color: #111111 !important;
+            color-scheme: only light;
+            width: min(100%, 520px);
+            margin: 20px auto 0;
+            padding: 16px;
+            background: #fff;
+            border: 1px solid #d5dbe3;
+            border-radius: 12px;
+            box-shadow: 0 4px 14px rgba(0,0,0,.08);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            color: #202833;
+        }
+
+        .editor h2 {
+            margin: 0 0 6px;
+            font-size: 18px;
+        }
+
+        .editor-tip {
+            margin: 0 0 14px;
+            color: #667085;
+            font-size: 13px;
+        }
+
+        .editor-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .editor label {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            min-width: 0;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .editor label.wide {
+            grid-column: 1 / -1;
+        }
+
+        .editor input,
+        .editor textarea {
+            background-color: #ffffff !important;
+            color: #111111 !important;
+            color-scheme: only light;
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            min-width: 0;
+            padding: 10px 11px;
+            border: 1px solid #c8d0dc;
+            border-radius: 8px;
+            background: #fff;
+            color: #111827;
+            font: 16px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            outline: none;
+        }
+
+        .editor input:focus,
+        .editor textarea:focus {
+            background-color: #ffffff !important;
+            color: #111111 !important;
+            border-color: #0052d9;
+            box-shadow: 0 0 0 3px rgba(0,82,217,.12);
+        }
+
+        .editor textarea {
+            resize: vertical;
+        }
+@media screen and (max-width: 350px) {
+            .editor-grid {
+                grid-template-columns: 1fr;
+            }
+            .editor label.wide {
+                grid-column: auto;
+            }
+        }
+
+        @media print {
+            .editor {
+            background-color: #ffffff !important;
+            color: #111111 !important;
+            color-scheme: only light;
+                display: none !important;
+            }
+        }
+
+
+        /* 按参考卡片重新定位文字与头像：位置以卡片宽高百分比计算 */
+        .content {
+            position: absolute;
+            inset: 0;
+            display: block;
+            z-index: 2;
+        }
+
+        .info-col {
+            position: absolute;
+            inset: 0;
+            display: block;
+            padding: 0;
+            font-size: 3.2mm;
+        }
+
+        .info-col > .row {
+            position: absolute;
+            display: flex;
+            align-items: center;
+            white-space: nowrap;
+        }
+
+        /* 姓名 */
+        .info-col > .row:nth-child(1) {
+            left: 8.5%;
+            top: 15.5%;
+        }
+
+        /* 性别 */
+        .info-col > .row:nth-child(2) {
+            left: 8.5%;
+            top: 27.5%;
+        }
+
+        /* 民族：与性别并排 */
+        .info-col > .row:nth-child(3) {
+            left: 30.5%;
+            top: 27.5%;
+        }
+
+        /* 出生日期 */
+        .info-col > .row:nth-child(4) {
+            left: 8.5%;
+            top: 40%;
+        }
+
+        /* 住址 */
+        .info-col > .row:nth-child(5) {
+            left: 8.5%;
+            top: 53%;
+            align-items: flex-start !important;
+        }
+
+        .info-col .label {
+            width: 12mm;
+        }
+
+        .address-value {
+            width: 42mm;
+            height: 12mm;
+            white-space: normal;
+        }
+
+        .photo-col {
+            position: absolute;
+            left: 63%;
+            top: 18%;
+            width: 30.4%;
+            height: auto;
+            aspect-ratio: 300 / 367;
+        }
+
+        .footer {
+            position: absolute;
+            left: 8.5%;
+            bottom: 9%;
+            margin: 0;
+            z-index: 2;
+        }
+
+        @media screen and (max-width: 430px) {
+            .info-col {
+                font-size: 3.74cqw;
+            }
+
+            .info-col > .row:nth-child(1) {
+                left: 8.5%;
+                top: 15.5%;
+            }
+            .info-col > .row:nth-child(2) {
+                left: 8.5%;
+                top: 27.5%;
+            }
+            .info-col > .row:nth-child(3) {
+                left: 30.5%;
+                top: 27.5%;
+            }
+            .info-col > .row:nth-child(4) {
+                left: 8.5%;
+                top: 40%;
+            }
+            .info-col > .row:nth-child(5) {
+                left: 8.5%;
+                top: 53%;
+            }
+
+            .info-col .label {
+                width: 14cqw;
+                font-size: 3.5cqw;
+            }
+
+            .address-value {
+                width: 48cqw;
+                height: 14cqw;
+            }
+
+            .photo-col {
+                left: 63%;
+                top: 18%;
+                width: 30.4%;
+                height: auto;
+                aspect-ratio: 300 / 367;
+                flex: none;
+            }
+
+            .footer {
+                left: 8.5%;
+                bottom: 9%;
+                margin: 0;
+                font-size: 4.44cqw;
+            }
+
+            .footer .label {
+                width: auto;
+                font-size: 3.74cqw;
+                margin-right: 2.34cqw;
+            }
+        }
+
+
+        /* 最终布局：左侧文字区与右侧头像区分栏，避免任何屏幕尺寸下重叠 */
+        .info-col {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .info-col > .row {
+            pointer-events: auto;
+            width: 54%;
+            max-width: 54%;
+            min-width: 0;
+            white-space: normal;
+        }
+
+        .info-col > .row:nth-child(3) {
+            left: 30.5%;
+            width: 32%;
+            max-width: 32%;
+        }
+
+        .info-col > .row:nth-child(5) {
+            width: 54%;
+            max-width: 54%;
+        }
+
+        .info-col .label {
+            flex: 0 0 12mm;
+        }
+
+        .info-col .value {
+            min-width: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .address-value {
+            flex: 1 1 auto;
+            width: auto;
+            max-width: none;
+            height: 12mm;
+            overflow: hidden;
+            white-space: normal;
+        }
+
+        .photo-col {
+            left: 65%;
+            top: 18%;
+            width: 27%;
+            height: auto;
+            aspect-ratio: 300 / 367;
+            z-index: 1;
+        }
+
+        /* 微调字段值与标签的间距，并移除头像外框 */
+        .info-col > .row:nth-child(n+2) .label {
+            flex: 0 0 10mm;
+            width: 10mm;
+        }
+
+        .photo-col {
+            border: 0;
+            background: transparent;
+            box-shadow: none;
+            overflow: hidden;
+        }
+
+        .photo-col img {
+            display: block;
+            border: 0;
+            outline: 0;
+        }
+
+        @media screen and (max-width: 430px) {
+            .info-col > .row:nth-child(n+2) .label {
+                flex: 0 0 12cqw;
+                width: 12cqw;
+            }
+        }
+
+        @media screen and (max-width: 430px) {
+            .info-col > .row {
+                width: 54%;
+                max-width: 54%;
+            }
+
+            .info-col > .row:nth-child(3) {
+                left: 30.5%;
+                width: 32%;
+                max-width: 32%;
+            }
+
+            .info-col .label {
+                flex: 0 0 14cqw;
+                width: 14cqw;
+            }
+
+            .address-value {
+                width: auto;
+                height: 14cqw;
+                flex: 1 1 auto;
+            }
+
+            .photo-col {
+                left: 65%;
+                top: 18%;
+                width: 27%;
+                height: auto;
+                aspect-ratio: 300 / 367;
+            }
+        }
+            /* 姓名内容与性别内容左边缘对齐：姓名标签宽度与性别标签一致 */
+        .info-col > .row:nth-child(1) .label {
+            flex: 0 0 10mm;
+            width: 10mm;
+        }
+
+        @media screen and (max-width: 430px) {
+            .info-col > .row:nth-child(1) .label {
+                flex: 0 0 12cqw;
+                width: 12cqw;
+            }
+        }
+
+</style>
+</head>
+<body>
+
+    <div class="id-card">
+        <!-- 芯片 (可选) -->
+        <div class="chip"></div>
+
+        
+        <div class="content">
+            <div class="info-col">
+                <div class="row">
+                    <span class="label">姓名</span>
+                    <span class="value" id="preview-name">Ted</span>
+                </div>
+                <div class="row">
+                    <span class="label">性别</span>
+                    <span class="value" id="preview-gender">Male</span>
+                </div>
+                <div class="row">
+                    <span class="label">民族</span>
+                    <span class="value" id="preview-nation">Teddy</span>
+                </div>
+                <div class="row">
+                    <span class="label">出生</span>
+                    <span class="value" id="preview-birth">1985-12-25</span>
+                </div>
+                <div class="row" style="align-items: flex-start;">
+                    <span class="label">住址</span>
+                    <span class="value address-value" id="preview-address">Boston and surrounding areas, Massachusetts, USA</span>
+                </div>
+            </div>
+
+            <div class="photo-col">
+                <img src="tdtd.png" alt="头像">
+            </div>
+        </div>
+
+        <div class="footer">
+            <span class="label">公民身份号码</span>
+            <span class="value" id="preview-id">T85122507419</span>
+        </div>
+    </div>
+
+    <section class="editor no-print" aria-label="文字编辑区">
+        <h2>文字内容编辑</h2>
+        <p class="editor-tip">J.FENG开发</p>
+        <div class="editor-grid">
+            <label>姓名
+                <input type="text" id="input-name" value="" autocomplete="off">
+            </label>
+            <label>性别
+                <input type="text" id="input-gender" value="Male" autocomplete="off">
+            </label>
+            <label>民族
+                <input type="text" id="input-nation" value="Teddy" autocomplete="off">
+            </label>
+            <label>出生日期
+                <input type="text" id="input-birth" value="1985-12-25" autocomplete="off">
+            </label>
+            <label class="wide">住址
+                <textarea id="input-address" rows="2">Boston and surrounding areas, Massachusetts, USA</textarea>
+            </label>
+            <label class="wide">公民身份号码
+                <input type="text" id="input-id" value="" autocomplete="off">
+            </label>
+        </div>
+</section>
+
+    <script>
+        // 输入框与卡片预览一一对应，输入时即时更新。
+        const fields = [
+            ["input-name", "preview-name"],
+            ["input-gender", "preview-gender"],
+            ["input-nation", "preview-nation"],
+            ["input-birth", "preview-birth"],
+            ["input-address", "preview-address"],
+            ["input-id", "preview-id"]
+        ];
+
+        fields.forEach(([inputId, previewId]) => {
+            const input = document.getElementById(inputId);
+            const preview = document.getElementById(previewId);
+
+            const updatePreview = () => {
+                preview.textContent = input.value;
+            };
+
+            input.addEventListener("input", updatePreview);
+            updatePreview();
+        });
+</script>
+
+</body>
+</html>
